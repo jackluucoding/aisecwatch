@@ -27,7 +27,7 @@ const day = new Date().toISOString().slice(0, 10);
 const block = [
   START,
   "```sh",
-  "npx github:jackluucoding/aisecwatch#v0 examples/demo/requirements.txt",
+  "npx aisecwatch examples/demo/requirements.txt",
   "```",
   "",
   summary,

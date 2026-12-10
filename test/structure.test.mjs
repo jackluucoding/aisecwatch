@@ -69,12 +69,14 @@ test("the Action's metadata meets the GitHub Marketplace rules", () => {
   assert.match(action, /^branding:\n  icon: "[a-z-]+"\n  color: "(white|black|yellow|blue|green|orange|red|purple|gray-dark)"$/m);
 });
 
-test("npm publishing is off until switched on, uses no token, and checks the version first", () => {
+test("npm releases are off until switched on, use no token, check the version first, and are only staged", () => {
   const release = readFileSync(join(ROOT, ".github", "workflows", "release.yml"), "utf8");
   assert.match(release, /if: vars\.NPM_PUBLISH == 'true'/);
   assert.match(release, /id-token: write/);
   assert.doesNotMatch(release, /NPM_TOKEN|NODE_AUTH_TOKEN|secrets\./);
-  assert.ok(release.indexOf("npm test") < release.indexOf("npm publish") && release.includes('"$GITHUB_REF_NAME"'));
+  assert.ok(release.indexOf("npm test") < release.indexOf("npm stage publish") && release.includes('"$GITHUB_REF_NAME"'));
+  assert.doesNotMatch(release, /run: npm publish/, "a release is staged and approved by a maintainer, never published directly");
+  assert.match(release, /npm install -g npm@\d+\.\d+\.\d+/);
   for (const uses of release.match(/uses: \S+/g)) assert.match(uses, /@[0-9a-f]{40}$/, `${uses} is not pinned to a commit`);
 });
 

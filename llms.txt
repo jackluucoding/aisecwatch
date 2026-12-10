@@ -12,7 +12,7 @@
 ## How to run it
 
 - MCP server (Streamable HTTP): https://aisecwatch.com/api/mcp. Send the project's lockfiles or manifests to the `check_stack` tool.
-- Command line (Node.js 18+): `npx github:jackluucoding/aisecwatch#v0` in the project directory. Add `--local` to keep package-lock.json, npm-shrinkwrap.json, uv.lock, poetry.lock and Pipfile.lock on the machine and send only the package list, and `--show-payload` to see the request without sending it.
+- Command line (Node.js 18+): `npx aisecwatch` in the project directory. Add `--local` to keep package-lock.json, npm-shrinkwrap.json, uv.lock, poetry.lock and Pipfile.lock on the machine and send only the package list, and `--show-payload` to see the request without sending it.
 - GitHub Action: `uses: jackluucoding/aisecwatch@v0`, with SARIF for code scanning.
 - HTTP: POST https://aisecwatch.com/api/v1/check with {"files":[{"filename":"package-lock.json","content":"<file text>"}]}.
 

@@ -28,7 +28,7 @@ files are ever stored.
 
 <!-- demo:start -->
 ```sh
-npx github:jackluucoding/aisecwatch#v0 examples/demo/requirements.txt
+npx aisecwatch examples/demo/requirements.txt
 ```
 
 5 dependencies (5 direct, 5 pinned), 5 LLM components, 49 advisories on 4 pinned packages.
@@ -55,9 +55,9 @@ npx github:jackluucoding/aisecwatch#v0 examples/demo/requirements.txt
 **Command line.** Needs Node.js 18 or later and nothing else.
 
 ```sh
-npx github:jackluucoding/aisecwatch#v0                      # finds lockfiles in this directory
-npx github:jackluucoding/aisecwatch#v0 poetry.lock --mission high --fail-on critical --sarif out.sarif
-npx github:jackluucoding/aisecwatch#v0 sbom.cdx.json --cyclonedx ai-bom.cdx.json
+npx aisecwatch                      # finds lockfiles in this directory
+npx aisecwatch poetry.lock --mission high --fail-on critical --sarif out.sarif
+npx aisecwatch sbom.cdx.json --cyclonedx ai-bom.cdx.json
 ```
 
 Exit codes: 0 no advisory at or above `--fail-on`, 1 at least one, 2 the check could not run.
@@ -70,8 +70,8 @@ npm under a paid scope looks public, so name such scopes with `--exclude-scope @
 `--show-payload` prints the request and sends nothing.
 
 ```sh
-npx github:jackluucoding/aisecwatch#v0 --local --show-payload   # see what would be sent
-npx github:jackluucoding/aisecwatch#v0 --local --exclude-scope @acme
+npx aisecwatch --local --show-payload   # see what would be sent
+npx aisecwatch --local --exclude-scope @acme
 ```
 
 **GitHub Action.** The report goes to the job summary and the findings to code scanning.
