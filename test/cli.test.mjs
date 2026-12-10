@@ -45,6 +45,13 @@ const REPORT = {
   notes: ["a note"],
 };
 
+test("Markdown lists new advisories to watch apart from the findings", () => {
+  const md = toMarkdown({ ...REPORT, watch: [{ id: "CVE-2099-1", url: "https://aisecwatch.com/issues/9", published: "2026-12-09T00:00:00Z", title: "Flaw", packages: ["langflow@1.2.0"] }] }, "https://aisecwatch.com");
+  assert.match(md, /### New advisories to watch/);
+  assert.match(md, /- \[CVE-2099-1\]\(https:\/\/aisecwatch\.com\/issues\/9\) \(2026-12-09\): Flaw\. Names `langflow@1\.2\.0`\./);
+  assert.doesNotMatch(toMarkdown(REPORT, "https://aisecwatch.com"), /New advisories to watch/);
+});
+
 test("Markdown shows priority, the known-exploited mark and notes", () => {
   const md = toMarkdown(REPORT, "https://aisecwatch.com");
   assert.match(md, /\| Act \| `langflow@1\.2\.0` \| \[GHSA-a\]\(https:\/\/aisecwatch\.com\/issues\/1\) \(known exploited\) \| critical \| 1\.3\.0 \|/);
