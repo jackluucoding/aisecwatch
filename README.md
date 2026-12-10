@@ -63,7 +63,7 @@ npx github:jackluucoding/aisecwatch#v0 sbom.cdx.json --cyclonedx ai-bom.cdx.json
 Exit codes: 0 no advisory at or above `--fail-on`, 1 at least one, 2 the check could not run.
 
 **Keep the files on your machine.** `--local` reads `package-lock.json`, `npm-shrinkwrap.json`,
-`uv.lock` and `Pipfile.lock` locally and sends only each package's name, version, scope and
+`uv.lock`, `poetry.lock` and `Pipfile.lock` locally and sends only each package's name, version, scope and
 whether you depend on it directly. Packages the lockfile does not record as coming from the public
 npm registry or the public PyPI index are left out and counted. A private package published to
 npm under a paid scope looks public, so name such scopes with `--exclude-scope @acme`.
@@ -128,7 +128,7 @@ Right now it can:
 - recommend the order to fix things in, based on CISA SSVC and flaws known to be exploited in the wild (CISA KEV)
 - identify model SDKs, agent frameworks and MCP packages, including transitive dependencies
 - be run from within a coding agent, from any command line, or as a GitHub Action
-- keep npm, uv and Pipfile lockfiles on your machine, with the `--local` option
+- keep npm, uv, Poetry and Pipfile lockfiles on your machine, with the `--local` option
 
 What it can't do (yet):
 
@@ -148,8 +148,8 @@ planned, as described in the [Roadmap](#roadmap).
 
 Planned for the next release, for npm and PyPI projects:
 
-- **Files read on your machine by default,** with poetry.lock, pnpm and Yarn lockfiles too
-  (`--local` reads npm, uv and Pipfile lockfiles today). Only package names that match a
+- **Files read on your machine by default,** with pnpm and Yarn lockfiles too (`--local` reads
+  npm, uv, Poetry and Pipfile lockfiles today). Only package names that match a
   published advisory go to AI Sec Watch, and OSV gets the ecosystem, name and version of each
   package.
 - **`aisecwatch mcp`.** Reads the MCP configs of Claude Code, Cursor and VS Code and checks each
